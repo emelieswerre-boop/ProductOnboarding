@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MPB platform vision FY26 — overview</title>
+<style>
+  :root{
+    --navy:#14173F;
+    --navy-deep:#0C0E2B;
+    --navy-soft:#232752;
+    --magenta:#E6117F;
+    --magenta-bright:#FF4DA6;
+    --green:#6FA53C;
+    --orange:#F0821E;
+    --cyan:#27AEC9;
+    --yellow:#FFC220;
+    --paper:#FAF9F6;
+    --paper-2:#F1EFE8;
+    --ink:#14173F;
+    --muted:#5C6079;
+    --line:#E2DFD6;
+    --card:#FFFFFF;
+    --radius:16px;
+    --maxw:1080px;
+    --sans:"Suisse Int'l","Helvetica Neue",Arial,"Segoe UI",Roboto,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--sans);color:var(--ink);
+    background:var(--paper);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:700;letter-spacing:-0.01em}
+  p{margin:0 0 1rem}
+  a{color:var(--magenta);text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;
+    font-weight:700;color:var(--magenta);margin:0 0 .6rem
+  }
+
+  /* ---------- Sunburst motif ---------- */
+  .sunburst{position:absolute;pointer-events:none;opacity:.9}
+  .sunburst svg{display:block}
+
+  /* ---------- Cover ---------- */
+  .cover{
+    position:relative;overflow:hidden;color:var(--paper);
+    background:radial-gradient(120% 120% at 85% 15%, #2A2F63 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    padding:96px 0 72px;
+  }
+  .cover .sunburst.tr{top:-260px;right:-200px}
+  .cover .sunburst.bl{bottom:-320px;left:-260px;opacity:.35}
+  .confidential{
+    display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--magenta-bright);border:1px solid rgba(255,77,166,.5);
+    padding:5px 12px;border-radius:999px;margin-bottom:28px;font-weight:600
+  }
+  .cover h1{
+    font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;max-width:16ch;
+    letter-spacing:-0.02em
+  }
+  .cover h1 .accent{color:var(--magenta-bright)}
+  .cover .sub{
+    margin-top:22px;font-size:clamp(1rem,2.2vw,1.35rem);color:#C9CBE0;max-width:44ch
+  }
+  .cover .meta{
+    margin-top:40px;display:flex;flex-wrap:wrap;gap:14px 34px;font-size:.9rem;color:#AEB1CE
+  }
+  .cover .meta b{color:#fff;font-weight:600}
+  .position-note{
+    max-width:var(--maxw);margin:20px auto 0;padding:0 24px;position:relative;z-index:2
+  }
+
+  /* reading-guide banner */
+  .guide{
+    background:var(--paper-2);border-bottom:1px solid var(--line);
+    padding:22px 0;font-size:.95rem;color:var(--muted)
+  }
+  .guide .wrap{display:flex;gap:14px;align-items:flex-start}
+  .guide .dot{flex:0 0 auto;width:10px;height:10px;border-radius:999px;background:var(--magenta);margin-top:7px}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:72px 0}
+  section.tight{padding:52px 0}
+  .sec-head{max-width:60ch;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:1.05rem}
+  .num-tag{color:var(--magenta);font-weight:700;margin-right:.5rem}
+
+  .band{background:var(--navy);color:var(--paper);position:relative;overflow:hidden}
+  .band .sec-head p{color:#B9BCD8}
+  .band .eyebrow{color:var(--magenta-bright)}
+  .band .sunburst{top:-180px;right:-160px;opacity:.5}
+
+  /* grids */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  @media(max-width:860px){.g4.keep2{grid-template-columns:repeat(2,1fr)}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;position:relative
+  }
+  .band .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#EDEEF6}
+  .card h3{font-size:1.12rem;margin-bottom:.5rem}
+  .card p{font-size:.95rem;color:var(--muted);margin-bottom:0}
+  .band .card p{color:#C4C7DF}
+  .card .k{
+    font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--magenta);
+    font-weight:700;margin-bottom:.4rem;display:block
+  }
+  .band .card .k{color:var(--magenta-bright)}
+
+  /* pillar cards */
+  .pillar{border-top:4px solid var(--magenta)}
+  .pillar .big{font-size:2rem;line-height:1;color:var(--magenta);font-weight:700;margin-bottom:.6rem}
+
+  /* numbered principle cards */
+  .principle{padding-top:26px}
+  .principle .no{
+    font-size:2.6rem;font-weight:700;color:var(--magenta);line-height:1;letter-spacing:-.02em
+  }
+  .principle h3{margin-top:8px}
+  .principle .why{
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:.85rem;color:var(--ink);font-weight:600
+  }
+  .band .principle .why{border-color:rgba(255,255,255,.18);color:#fff}
+
+  /* vision statement */
+  .statement{
+    background:linear-gradient(135deg,var(--magenta),#B60E67);color:#fff;border-radius:var(--radius);
+    padding:44px;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;line-height:1.28;
+    position:relative;overflow:hidden;letter-spacing:-.01em
+  }
+  .statement .sunburst{bottom:-200px;right:-160px;opacity:.28}
+  .statement span{position:relative;z-index:2}
+
+  /* quote block */
+  .quote{
+    border-left:4px solid var(--magenta);padding:6px 0 6px 22px;margin:0;
+    font-size:1.15rem;font-style:italic;color:var(--ink);max-width:60ch
+  }
+  .quote cite{display:block;margin-top:10px;font-style:normal;font-size:.85rem;color:var(--muted);font-weight:600}
+  .band .quote{color:#fff}
+  .band .quote cite{color:#B9BCD8}
+
+  /* value chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:.9rem;font-weight:600;color:var(--ink)
+  }
+  .chip.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.pink{background:rgba(230,17,127,.1);color:var(--magenta);border-color:rgba(230,17,127,.28)}
+
+  /* list styling */
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{position:relative;padding-left:20px;margin-bottom:.55rem;font-size:.95rem;color:var(--muted)}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--magenta)}
+  .band ul.clean li{color:#C4C7DF}
+
+  /* journey flow */
+  .flow{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+  .flow .step{
+    flex:1 1 160px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:18px;min-width:150px
+  }
+  .flow .step .k{color:var(--magenta-bright)}
+  .flow .step h4{font-size:1rem;margin:.3rem 0 .4rem}
+  .flow .step p{font-size:.82rem;color:#C4C7DF;margin:0}
+  .flow-underline{
+    text-align:center;margin-top:18px;font-size:.9rem;color:#B9BCD8;
+    border-top:1px dashed rgba(255,255,255,.2);padding-top:16px
+  }
+
+  /* decision filter table */
+  .filter{width:100%;border-collapse:collapse;font-size:.95rem}
+  .filter th,.filter td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  .filter th{background:var(--paper-2);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .filter td:first-child{font-weight:600;width:44%}
+  .filter td:last-child{color:var(--magenta);font-weight:600}
+  .tbl-scroll{overflow-x:auto}
+
+  /* stat tiles (tiers) */
+  .tierwrap{overflow-x:auto}
+  .tiers{width:100%;border-collapse:collapse;min-width:560px}
+  .tiers th,.tiers td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;font-size:.9rem}
+  .tiers th{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#B9BCD8;font-weight:700}
+  .tiers .tname{font-weight:700;color:#fff;white-space:nowrap}
+  .tiers .tname.t1{color:var(--magenta-bright)}
+  .bar{position:relative;background:rgba(255,255,255,.1);border-radius:6px;height:22px;min-width:120px}
+  .bar > span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--magenta)}
+  .bar.navy > span{background:var(--cyan)}
+  .bar.green > span{background:var(--green)}
+  .bar b{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;font-size:.78rem;color:#fff;font-weight:700}
+  .goal{background:rgba(230,17,127,.12);border:1px solid rgba(255,77,166,.35);border-radius:14px;padding:20px 22px;margin-top:24px}
+  .goal h4{color:#fff;margin-bottom:.5rem}
+
+  /* two-author foreword */
+  .author{display:flex;gap:16px;align-items:baseline;margin-bottom:14px}
+  .author .role{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--magenta);font-weight:700}
+  .author .name{font-weight:700;font-size:1.15rem}
+
+  /* feel two-column */
+  .feelgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.feelgrid{grid-template-columns:1fr}}
+
+  /* links list */
+  .linklist{columns:2;column-gap:34px}
+  @media(max-width:640px){.linklist{columns:1}}
+  .linklist li{break-inside:avoid;margin-bottom:.5rem}
+
+  /* footer */
+  footer{background:var(--navy-deep);color:#9A9DBE;padding:40px 0;font-size:.85rem}
+  footer b{color:#fff}
+
+  /* mini toc */
+  .toc{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px}
+  .toc a{
+    font-size:.82rem;font-weight:600;color:#C9CBE0;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);padding:7px 13px;border-radius:999px
+  }
+  .toc a:hover{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+
+  .lead{font-size:1.1rem;color:var(--ink)}
+  .band .lead{color:#E7E8F2}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<header class="cover" id="top">
+  <div class="sunburst tr" aria-hidden="true">
+    <svg width="620" height="620" viewBox="0 0 100 100">
+      <g fill="#FF4DA6">
+        <!-- radiating rays -->
+        <g id="rays"></g>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <span class="confidential">Private &amp; confidential</span>
+    <h1>Platform vision: <span class="accent">redefining visual storytelling</span></h1>
+    <p class="sub">Our vision for innovation, sustainability, and customer delight. FY26, updated 2026.</p>
+    <div class="meta">
+      <span><b>Becci Edmondson</b>, CPO</span>
+      <span><b>Kat Mitchell</b>, CRO</span>
+      <span>Audience: <b>Product, Technology &amp; Revenue</b></span>
+      <span>Horizon: <b>next three to five years</b></span>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <a href="#vision">The vision</a>
+      <a href="#leaders">Leadership view</a>
+      <a href="#northstar">Experience Northstar</a>
+      <a href="#principles">Five principles</a>
+      <a href="#customers">Customer love &amp; challenges</a>
+      <a href="#journeys">The five journeys</a>
+      <a href="#personalisation">Personalisation &amp; VCP</a>
+      <a href="#win">How we win</a>
+      <a href="#tiers">Customer tiers</a>
+      <a href="#brand">Brand &amp; connection</a>
+    </nav>
+  </div>
+</header>
+
+<!-- reading guide -->
+<div class="guide">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>How to read this overview.</strong> This is a one-page digest of MPB's FY26 platform vision deck (60 slides), built for a fast orientation.
+      It captures the ambition, the Experience Northstar, the customer problems to solve, the platform journeys, and the data that underpins the strategy. Section links above jump to each theme.
+    </div>
+  </div>
+</div>
+
+<!-- ============ VISION ============ -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The ambition</p>
+      <h2>Where we are going</h2>
+      <p>MPB is moving beyond transactions to become a creative partner for visual storytellers, with the circular economy at its heart.</p>
+    </div>
+
+    <div class="statement">
+      <div class="sunburst" aria-hidden="true">
+        <svg width="460" height="460" viewBox="0 0 100 100"><g fill="#ffffff"><g id="rays2"></g></g></svg>
+      </div>
+      <span>We are redefining circular commerce for visual storytellers, creating an intelligent, effortless, and sustainable platform that leads globally and inspires creativity.</span>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <h2 style="font-size:1.5rem">The platform in five years, three pillars</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card pillar">
+        <div class="big">01</div>
+        <h3>Trusted global hub for visual storytellers</h3>
+        <p>The first destination photographers and filmmakers turn to, with unmatched inventory breadth, reliability, transparency, and personalisation that builds repeat behaviour and advocacy.</p>
+      </div>
+      <div class="card pillar">
+        <div class="big">02</div>
+        <h3>The leader in circular commerce</h3>
+        <p>Setting the standard for sustainable practice, scaling to reach millions more storytellers and ensuring every piece of kit finds its next purpose while maximising value.</p>
+      </div>
+      <div class="card pillar">
+        <div class="big">03</div>
+        <h3>Transforming transactions into inspiration</h3>
+        <p>More than a marketplace, a partner in creativity, offering expert content, community, and delightful experiences from intuitive workflows to curated browsing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERSHIP ============ -->
+<section id="leaders" class="band">
+  <div class="sunburst" aria-hidden="true"><svg width="520" height="520" viewBox="0 0 100 100"><g fill="#232752"><g id="rays3"></g></g></svg></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Leadership view</p>
+      <h2>Two voices, one platform</h2>
+      <p>The vision is set out jointly by the product and revenue leadership, aligning experience ambition with the commercial engine behind it.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="author"><span class="name">Becci Edmondson</span><span class="role">CPO · mission</span></div>
+        <ul class="clean">
+          <li>Combine innovation, sustainability, and a deep customer connection, moving beyond transactions to a creative partnership.</li>
+          <li>The circular economy is the core: every transaction extends the life of gear, reduces waste, and amplifies value.</li>
+          <li>Lead through emerging technology and proprietary data, anticipating needs and removing friction across buying, selling, and trading.</li>
+          <li>Evolve from a personalised platform to one that anticipates, guides, and inspires, a trusted creative companion powered by intelligence that feels human, not artificial.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="author"><span class="name">Kat Mitchell</span><span class="role">CRO · data &amp; pricing</span></div>
+        <ul class="clean">
+          <li>Embed data intelligence into every aspect of the platform, from smarter search to next-best-action, not just internal insight.</li>
+          <li>Move to an intentional product and inventory mix, anticipating demand rather than only responding to it.</li>
+          <li>Build a pricing engine that integrates demand, competitor data, supply elasticities, and inventory optimisation to influence the market, not just react to it.</li>
+          <li>Protect and enrich proprietary data as the most valuable, hard-to-replicate competitive asset.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NORTHSTAR ============ -->
+<section id="northstar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Experience Northstar</p>
+      <h2>What great looks like</h2>
+      <p>A shared language across Product, Engineering, and Data that reframes intelligence as an experience enabler, not a feature.</p>
+    </div>
+
+    <blockquote class="quote">
+      MPB's experience should feel intuitive and human, a platform that understands visual storytellers, adapts to their needs, and helps them make the right decisions with confidence.
+    </blockquote>
+
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card"><span class="k">Feels like</span><p>Effortless, emotionally resonant, and deeply attuned to the creative intent behind every interaction.</p></div>
+      <div class="card"><span class="k">Built to</span><p>Listen, understand, and adapt, without ever losing the warmth, trust, and sustainability that define MPB today.</p></div>
+      <div class="card"><span class="k">Why it matters</span><p>It lets us scale emotional intelligence alongside artificial intelligence, keeping the soul of MPB intact even as we adopt NLX and agentic systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section id="principles" class="band">
+  <div class="sunburst" aria-hidden="true"><svg width="520" height="520" viewBox="0 0 100 100"><g fill="#232752"><g id="rays4"></g></g></svg></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The framework</p>
+      <h2>Five core principles of the Experience Northstar</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card principle">
+        <div class="no">01</div>
+        <h3>Invisible intelligence</h3>
+        <p>Technology fades into the background. Anticipate intent, remove friction, and make every smart moment feel like good design.</p>
+        <div class="why">Turns "AI" into "this just works".</div>
+      </div>
+      <div class="card principle">
+        <div class="no">02</div>
+        <h3>Emotional resonance</h3>
+        <p>Every interaction reinforces trust, inspiration, and belonging. Empathetic tone and moments that make the user feel seen.</p>
+        <div class="why">People remember how MPB made them feel.</div>
+      </div>
+      <div class="card principle">
+        <div class="no">03</div>
+        <h3>Circular creativity</h3>
+        <p>Every buy, sell, or trade is part of a continuous story of creation. Predictive signals and lifecycle visibility celebrate sustainable choices.</p>
+        <div class="why">Sustainability becomes pride, not policy.</div>
+      </div>
+      <div class="card principle">
+        <div class="no">04</div>
+        <h3>Contextual personalisation</h3>
+        <p>The platform flexes with each user's skill level, creative goal, and lifecycle stage, from guided first-time sellers to efficient pro tools.</p>
+        <div class="why">A living creative companion, not static ecommerce.</div>
+      </div>
+      <div class="card principle">
+        <div class="no">05</div>
+        <h3>Conversational by nature</h3>
+        <p>Interaction feels like natural dialogue. Language becomes an interface layer across discovery, selling, and support.</p>
+        <div class="why">Conversation is the most human interface.</div>
+      </div>
+      <div class="card principle" style="border:1px dashed rgba(255,255,255,.28);background:transparent">
+        <div class="no" style="color:var(--magenta-bright)">＋</div>
+        <h3>The decision filter</h3>
+        <p>The Northstar doubles as a tie-breaker for product choices, summarised in the table below.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;background:rgba(255,255,255,.05)">
+      <span class="k">Using the Northstar to choose</span>
+      <div class="tbl-scroll">
+      <table class="filter">
+        <thead><tr><th>When choosing between…</th><th>Ask</th></tr></thead>
+        <tbody>
+          <tr><td>Adding a feature or simplifying a flow</td><td>Does it make the experience more intuitive and invisible?</td></tr>
+          <tr><td>Automating or personalising</td><td>Does it preserve or enhance emotional connection?</td></tr>
+          <tr><td>Optimising for efficiency or creativity</td><td>Does it inspire or empower the storyteller?</td></tr>
+          <tr><td>Using AI or classic design patterns</td><td>Does it make MPB feel more human, or less?</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMERS ============ -->
+<section id="customers">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Customer love &amp; challenges</p>
+      <h2>What customers value, and what we must fix</h2>
+      <p>Start with the customer experience and work back toward the technology, not the other way around.</p>
+    </div>
+
+    <p class="lead" style="margin-bottom:14px"><strong>Why customers value MPB, what sets us apart</strong></p>
+    <div class="chips" style="margin-bottom:44px">
+      <span class="chip pink">Trusted pricing</span>
+      <span class="chip pink">Vast inventory of accurately described quality used kit</span>
+      <span class="chip pink">Seamless, hassle-free transactions</span>
+      <span class="chip pink">Exceptional customer service</span>
+      <span class="chip pink">Good for the planet</span>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="k">Customer challenge</span>
+        <h3>Help customers find the right product</h3>
+        <ul class="clean">
+          <li>Make all models, brands, and product families discoverable</li>
+          <li>Reduce decision paralysis across many SKUs</li>
+          <li>Smart recommendations that suit real needs</li>
+          <li>Keep wanted products in stock and inspire with expertise</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Customer challenge</span>
+        <h3>No nasty surprises</h3>
+        <ul class="clean">
+          <li>Help customers get their quote right first time</li>
+          <li>Reduce gaps between quoted price and final payout</li>
+          <li>Improve clarity of processes to cut confusion</li>
+          <li>Describe condition, accessories, and function accurately</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k">Customer challenge</span>
+        <h3>Empower customers, round the clock</h3>
+        <ul class="clean">
+          <li>Immediate answers, recommendations, and guidance</li>
+          <li>Self-serve order updates, tracking, and returns</li>
+          <li>Automated, proactive status updates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:20px">
+      <div class="card" style="border-top:4px solid var(--orange)">
+        <span class="k" style="color:var(--orange)">Business challenge</span>
+        <h3>Grow profitably</h3>
+        <ul class="clean">
+          <li>Reduce reliance on performance marketing</li>
+          <li>Turn first-time buyers and sellers into lifelong customers</li>
+          <li>Drive organic growth through advocacy</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--orange)">
+        <span class="k" style="color:var(--orange)">Business challenge</span>
+        <h3>Retain and nurture our most valuable customers</h3>
+        <ul class="clean">
+          <li>Reward loyalty and value-creating behaviours</li>
+          <li>Create sticky login and re-engagement experiences</li>
+          <li>Tailor experiences for top customers</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--orange)">
+        <span class="k" style="color:var(--orange)">Business challenge</span>
+        <h3>Maintain inventory health</h3>
+        <ul class="clean">
+          <li>Confidence in throughput to support seller pricing</li>
+          <li>Surface the right products to the right buyers</li>
+          <li>Use dynamic signals to target sellers with in-demand gear</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEYS ============ -->
+<section id="journeys" class="band">
+  <div class="sunburst" aria-hidden="true"><svg width="520" height="520" viewBox="0 0 100 100"><g fill="#232752"><g id="rays5"></g></g></svg></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Shaping the platform experience</p>
+      <h2>The five core customer journeys</h2>
+      <p>Personalisation and the Valuable Customer Program underpin every journey, making each one more intuitive and pre-emptive.</p>
+    </div>
+
+    <div class="flow">
+      <div class="step"><span class="k">Journey</span><h4>Engagement with MPB</h4><p>Vibrant, rewarding, continuously evolving experiences that feel alive beyond transactions.</p></div>
+      <div class="step"><span class="k">Journey</span><h4>Support from MPB</h4><p>Round-the-clock, personal support blending self-serve, human experts, and proactive guidance.</p></div>
+      <div class="step"><span class="k">Journey</span><h4>Buying from MPB</h4><p>The trusted destination for quality used kit, with effortless discovery and confident buying.</p></div>
+      <div class="step"><span class="k">Journey</span><h4>Selling to MPB</h4><p>Seamless selling, fair valuation, and seller rewards that build confidence in every quote.</p></div>
+      <div class="step"><span class="k">Journey</span><h4>Post-transaction</h4><p>Transparent, proactive, self-serve resolution that anticipates needs and builds trust.</p></div>
+    </div>
+    <div class="flow-underline">Buy. Sell. Trade. Create.</div>
+
+    <div class="sec-head" style="margin:52px 0 26px">
+      <h2 style="font-size:1.4rem">How intelligence enhances each journey</h2>
+    </div>
+    <div class="grid g4 keep2">
+      <div class="card"><span class="k">Discover / buy</span><p>Embedded NLX as an in-platform discovery guide. "I need a lightweight travel camera under £2,000."</p></div>
+      <div class="card"><span class="k">Sell</span><p>Proactive valuation triggers. "Your Canon 5D is in high demand, sell now?"</p></div>
+      <div class="card"><span class="k">Support</span><p>NLX handles quick guidance, FAQs, and triage. Human agents focus on empathy, exceptions, and retention.</p></div>
+      <div class="card"><span class="k">Post-transaction</span><p>Proactive updates on shipment status, issue anticipation, and reassurance in the account space.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:24px;background:rgba(255,255,255,.05)">
+      <span class="k">NLX framework, designing conversations not chatbots</span>
+      <div class="grid g2" style="margin-top:10px">
+        <ul class="clean">
+          <li><strong style="color:#fff">Embedded NLX</strong> powers discovery, comparison, and trade-in as an expert shopping and selling assistant, without replacing browsing for those who enjoy it.</li>
+          <li><strong style="color:#fff">Service NLX</strong> lifts support efficiency, handling up to 80% of tasks before escalation, focused on post-transaction journeys.</li>
+        </ul>
+        <ul class="clean">
+          <li>Always human in tone, even when AI-powered</li>
+          <li>Always transparent about when automation is active</li>
+          <li>Always in service of clarity and flow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PERSONALISATION ============ -->
+<section id="personalisation">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The connective tissue</p>
+      <h2>Personalisation and the Valuable Customer Program</h2>
+      <p>Personalisation underpins everything, evolving from static segmentation to dynamic understanding of intent and context. Still human, still emotional, but more adaptive.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><span class="k">Great personalisation</span><h3>Seamless support</h3><p>Recognise a returning customer and offer the same support advisor for continuity.</p></div>
+      <div class="card"><span class="k">Great personalisation</span><h3>Enhanced buying journey</h3><p>Identify a customer's existing kit and highlight compatible gear as they buy.</p></div>
+      <div class="card"><span class="k">Great personalisation</span><h3>Proactive selling support</h3><p>Notify sellers when the value of their kit rises, encouraging timely engagement.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card">
+        <span class="k">Where data enriches the experience</span>
+        <ul class="clean">
+          <li>Personalised search that learns and improves</li>
+          <li>On- and off-platform journeys that feel deeply relevant</li>
+          <li>AI-led recommendations and next-best-action</li>
+          <li>Dynamic, transparent pricing responsive to demand</li>
+          <li>Natural language, voice, and visual search</li>
+          <li>Rapid test-and-learn through prototyping</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--green)">
+        <span class="k" style="color:var(--green)">Valuable Customer Program</span>
+        <h3 style="margin-bottom:.8rem">Create and retain valuable customers</h3>
+        <ul class="clean">
+          <li><strong>Acquisition:</strong> personalised promotions, incentives, and rewards that build trust from first engagement</li>
+          <li><strong>Retention:</strong> recognise and reward loyalty through balance and points, creating meaningful connections</li>
+          <li><strong>Advocacy:</strong> inspire referrals and word of mouth, with win-back and reputation rebuilding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE WIN ============ -->
+<section id="win" class="band">
+  <div class="sunburst" aria-hidden="true"><svg width="520" height="520" viewBox="0 0 100 100"><g fill="#232752"><g id="rays6"></g></g></svg></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Competitive advantage</p>
+      <h2>How we win</h2>
+      <p>A proprietary platform, purpose-built to price, describe, and process used gear at scale, backed by strengths competitors cannot easily copy.</p>
+    </div>
+    <div class="grid g3" style="margin-bottom:24px">
+      <div class="card"><span class="k">Strength</span><h3>A decade of rich data</h3><p>Our biggest moat. Rich, proprietary data that, harnessed with AI, powers insight competitors cannot match.</p></div>
+      <div class="card"><span class="k">Strength</span><h3>Industry-leading model database</h3><p>An "at risk" moat as AI lowers copying barriers, to be protected by hard-to-copy proprietary and community-driven enrichment.</p></div>
+      <div class="card"><span class="k">Strength</span><h3>Personalisation at scale</h3><p>Integrated systems that deliver tailored experiences across every journey.</p></div>
+      <div class="card"><span class="k">Strength</span><h3>Operational expertise</h3><p>Process efficiency in handling used gear at scale.</p></div>
+      <div class="card"><span class="k">Strength</span><h3>Expertise in data &amp; tech</h3><p>Capability to build features that learn and improve themselves.</p></div>
+      <div class="card"><span class="k">Strength</span><h3>Global brand, local heart</h3><p>Scaling globally through smart experimentation and personalisation, while resonating locally.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIERS ============ -->
+<section id="tiers" class="band" style="background:var(--navy-deep);padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The commercial picture</p>
+      <h2>Value contribution across customer tiers</h2>
+      <p>All-time value is highly concentrated. Tier 1 customers drive the majority of sell value and roughly half of GMV, and are the most active. Growing the share of Tier 1 is the stated goal.</p>
+    </div>
+
+    <div class="card" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">
+      <div class="tierwrap">
+        <table class="tiers">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Share of all-time sell value</th>
+              <th>Share of all-time GMV</th>
+              <th>Active in last 12 months</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tname t1">Tier 1</td>
+              <td><div class="bar"><span style="width:67%"></span><b>67%</b></div></td>
+              <td><div class="bar navy"><span style="width:51%"></span><b>51%</b></div></td>
+              <td><div class="bar green"><span style="width:50%"></span><b>50%</b></div></td>
+            </tr>
+            <tr>
+              <td class="tname">Tier 2</td>
+              <td><div class="bar"><span style="width:11%"></span><b>11%</b></div></td>
+              <td><div class="bar navy"><span style="width:13%"></span><b>13%</b></div></td>
+              <td><div class="bar green"><span style="width:35%"></span><b>35%</b></div></td>
+            </tr>
+            <tr>
+              <td class="tname">Tier 3</td>
+              <td><div class="bar"><span style="width:3%"></span><b>3%</b></div></td>
+              <td><div class="bar navy"><span style="width:6%"></span><b>6%</b></div></td>
+              <td><div class="bar green"><span style="width:31%"></span><b>31%</b></div></td>
+            </tr>
+            <tr>
+              <td class="tname">Tier 4</td>
+              <td><div class="bar"><span style="width:20%"></span><b>20%</b></div></td>
+              <td><div class="bar navy"><span style="width:30%"></span><b>30%</b></div></td>
+              <td><div class="bar green"><span style="width:26%"></span><b>26%</b></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="goal">
+        <h4>The goal, drive a higher proportion of Tier 1 customers</h4>
+        <ul class="clean" style="margin-top:6px">
+          <li>Retain and reactivate Tier 1 customers</li>
+          <li>Acquire more customers likely to become Tier 1</li>
+          <li>Convert Tier 2 customers into Tier 1</li>
+          <li>Encourage repeat and cross-over behaviour in Tier 3 and Tier 4</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND ============ -->
+<section id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Brand &amp; emotional connection</p>
+      <h2>Global brand, local heart</h2>
+      <p>Emotional connection drives loyalty. The foundation of that connection is trust, the most important characteristic of a world-class brand.</p>
+    </div>
+
+    <div class="feelgrid">
+      <div class="card">
+        <span class="k">MPB makes customers feel</span>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip">Valued</span><span class="chip">Inspired</span><span class="chip">Confident</span><span class="chip">Empowered</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="k">Customers feel MPB is</span>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip solid">Trustworthy</span><span class="chip solid">Expert</span><span class="chip solid">Supportive</span><span class="chip solid">Authentic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card"><span class="k">Global, local</span><h3>Smart experimentation</h3><p>Test and learn efficiently, iterating quickly to find solutions that work across markets without overwhelming teams.</p></div>
+      <div class="card"><span class="k">Global, local</span><h3>Personalisation at scale</h3><p>Use data and insight to create unique, relevant experiences that make every interaction meaningful.</p></div>
+      <div class="card"><span class="k">Global, local</span><h3>Efficient scalability</h3><p>Focused investment in tools and processes so the product team delivers impact without growing disproportionately.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LINKS ============ -->
+<footer>
+  <div class="wrap">
+    <p style="color:#fff;font-weight:700;margin-bottom:10px">Related reading referenced in the deck</p>
+    <ul class="clean linklist" style="color:#9A9DBE">
+      <li>MPB three-year strategy (refreshed for FY27)</li>
+      <li>US, UK, and EU market strategies (FY26/27)</li>
+      <li>Product culture and MPB roadmap overview</li>
+      <li>Product strategy FY27</li>
+      <li>Valuable Customer Program framework</li>
+      <li>Customer tiers</li>
+      <li>Brand and visual identity</li>
+    </ul>
+    <p style="margin-top:22px">Source: <b>Platform vision, redefining visual storytelling</b>, FY26 (updated 2026). Becci Edmondson, CPO and Kat Mitchell, CRO. Private &amp; confidential. This overview is a summary for orientation only.</p>
+  </div>
+</footer>
+
+<script>
+// Generate the sunburst rays procedurally so every motif matches the template's radiating style.
+(function(){
+  function buildRays(groupId, count, cx, cy, rInner, rOuter){
+    var g = document.getElementById(groupId);
+    if(!g) return;
+    var frag = "";
+    for(var i=0;i<count;i++){
+      var a = (i/count)*Math.PI*2;
+      var spread = (Math.PI/count)*0.6;
+      var x1 = cx + Math.cos(a - spread)*rInner;
+      var y1 = cy + Math.sin(a - spread)*rInner;
+      var x2 = cx + Math.cos(a)*rOuter;
+      var y2 = cy + Math.sin(a)*rOuter;
+      var x3 = cx + Math.cos(a + spread)*rInner;
+      var y3 = cy + Math.sin(a + spread)*rInner;
+      frag += '<polygon points="'+x1.toFixed(2)+','+y1.toFixed(2)+' '+x2.toFixed(2)+','+y2.toFixed(2)+' '+x3.toFixed(2)+','+y3.toFixed(2)+'"/>';
+    }
+    g.innerHTML = frag;
+  }
+  ["rays","rays2","rays3","rays4","rays5","rays6"].forEach(function(id){
+    buildRays(id, 28, 50, 50, 12, 62);
+  });
+})();
+</script>
+
+</body>
+</html>
